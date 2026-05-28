@@ -13,11 +13,27 @@ type PModalProps = {
   persistent?: boolean;
 };
 
+const FOCUSABLE_SELECTOR = [
+  "a[href]",
+  "button:not([disabled])",
+  "input:not([disabled])",
+  "textarea:not([disabled])",
+  "select:not([disabled])",
+  '[tabindex]:not([tabindex="-1"])',
+].join(",");
+
+function getFocusable(container: HTMLElement): HTMLElement[] {
+  return Array.from(
+    container.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR)
+  ).filter((el) => el.offsetParent !== null);
+}
+
 /**
  * Poster modal — wraps ModalPortal, keeps its portal + scroll-lock contract.
  * - Ink 2px border + hard shadow panel
  * - Backdrop dims page, click-to-close unless persistent
- * - ESC closes; focus restored to opener trigger when modal closes
+ * - ESC closes; Tab/Shift+Tab trapped inside; focus moves to panel on open
+ *   and is restored to the opener trigger when the modal closes
  */
 export function PModal({
   open,
@@ -32,17 +48,40 @@ export function PModal({
   const titleId = React.useId();
   const triggerRef = React.useRef<HTMLElement | null>(null);
 
-  // ESC to close
+  // Keyboard: ESC closes; Tab/Shift+Tab is trapped within the panel
   React.useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape" && !persistent) onClose();
+      if (e.key === "Escape" && !persistent) {
+        onClose();
+        return;
+      }
+      if (e.key !== "Tab") return;
+      const panel = panelRef.current;
+      if (!panel) return;
+      const items = getFocusable(panel);
+      if (items.length === 0) {
+        e.preventDefault();
+        return;
+      }
+      const first = items[0];
+      const last = items[items.length - 1];
+      const active = document.activeElement;
+      if (e.shiftKey) {
+        if (active === panel || active === first || !panel.contains(active)) {
+          e.preventDefault();
+          last.focus({ preventScroll: true });
+        }
+      } else if (active === last || !panel.contains(active)) {
+        e.preventDefault();
+        first.focus({ preventScroll: true });
+      }
     };
     document.addEventListener("keydown", onKey);
     return () => document.removeEventListener("keydown", onKey);
   }, [open, onClose, persistent]);
 
-  // Body scroll lock + focus capture/restore
+  // Body scroll lock + focus capture/restore + open-autofocus
   React.useEffect(() => {
     if (!open) return;
     const prev = document.body.style.overflow;
@@ -51,6 +90,9 @@ export function PModal({
     if (opener && opener !== document.body) {
       triggerRef.current = opener;
     }
+    // move focus into the dialog so screen readers announce it (via aria-labelledby)
+    // and the Tab trap has an in-panel anchor to cycle from
+    panelRef.current?.focus({ preventScroll: true });
     return () => {
       document.body.style.overflow = prev;
       const t = triggerRef.current;
@@ -88,12 +130,14 @@ export function PModal({
       >
         <div
           ref={panelRef}
+          tabIndex={-1}
           className="poster-scope"
           onClick={(e) => e.stopPropagation()}
           style={{
             width: "100%",
             maxWidth: typeof width === "number" ? `min(${width}px, 95vw)` : width,
             maxHeight: "calc(100vh - 32px)",
+            outline: "none",
             background: "var(--poster-panel)",
             border: "2px solid var(--poster-ink)",
             borderRadius: 18,
