@@ -24,37 +24,7 @@ export function ToolShell({ title, description, form, result, formWidth = 380 }:
       }}
     >
       <div style={{ maxWidth: 1280, margin: "0 auto", display: "flex", flexDirection: "column", gap: 18 }}>
-        {/* Header */}
-        <PCard rounded={14} style={{ padding: "14px 18px", background: "var(--poster-panel)" }}>
-          <Link
-            href="/tools"
-            style={{
-              display: "inline-flex",
-              alignItems: "center",
-              gap: 6,
-              fontSize: 12,
-              fontWeight: 700,
-              color: "var(--poster-ink-2)",
-              textDecoration: "none",
-              marginBottom: 6,
-            }}
-          >
-            <ArrowLeft style={{ width: 14, height: 14 }} />
-            Araçlara Dön
-          </Link>
-          <h1
-            style={{
-              fontSize: "clamp(18px, 5vw, 22px)",
-              fontWeight: 800,
-              color: "var(--poster-ink)",
-              letterSpacing: "-.02em",
-              margin: 0,
-            }}
-          >
-            {title}
-          </h1>
-          <p style={{ fontSize: 13, color: "var(--poster-ink-2)", margin: "3px 0 0" }}>{description}</p>
-        </PCard>
+        <ToolHeader title={title} description={description} />
 
         {/* Two-column layout — collapses to 1 col on mobile */}
         <div
@@ -81,6 +51,67 @@ export function ToolShell({ title, description, form, result, formWidth = 380 }:
         }
       `}</style>
     </div>
+  );
+}
+
+/**
+ * Shared tool page header — back-link + title + description, with an optional
+ * right-aligned actions slot (e.g. Print / PDF). Used by ToolShell and by
+ * full-width dashboard tools (goal-tracker) so the page chrome stays consistent.
+ */
+export function ToolHeader({
+  title,
+  description,
+  actions,
+}: {
+  title: string;
+  description: string;
+  actions?: React.ReactNode;
+}) {
+  const heading = (
+    <div>
+      <h1
+        style={{
+          fontSize: "clamp(18px, 5vw, 22px)",
+          fontWeight: 800,
+          color: "var(--poster-ink)",
+          letterSpacing: "-.02em",
+          margin: 0,
+        }}
+      >
+        {title}
+      </h1>
+      <p style={{ fontSize: 13, color: "var(--poster-ink-2)", margin: "3px 0 0" }}>{description}</p>
+    </div>
+  );
+
+  return (
+    <PCard rounded={14} style={{ padding: "14px 18px", background: "var(--poster-panel)" }}>
+      <Link
+        href="/tools"
+        style={{
+          display: "inline-flex",
+          alignItems: "center",
+          gap: 6,
+          fontSize: 12,
+          fontWeight: 700,
+          color: "var(--poster-ink-2)",
+          textDecoration: "none",
+          marginBottom: 6,
+        }}
+      >
+        <ArrowLeft style={{ width: 14, height: 14 }} />
+        Araçlara Dön
+      </Link>
+      {actions ? (
+        <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", flexWrap: "wrap", gap: 12 }}>
+          {heading}
+          <div style={{ display: "flex", gap: 8 }}>{actions}</div>
+        </div>
+      ) : (
+        heading
+      )}
+    </PCard>
   );
 }
 

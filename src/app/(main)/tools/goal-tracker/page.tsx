@@ -4,7 +4,6 @@ import React, { useState, useEffect, useCallback } from "react";
 import Link from "next/link";
 import { toast } from "sonner";
 import {
-  ArrowLeft,
   ChevronDown,
   ChevronRight,
   FileText,
@@ -19,6 +18,7 @@ import {
 } from "lucide-react";
 import { formatDate } from "@/lib/utils";
 import { PBtn, PCard, PBadge, PLabel, PSelect, PTextarea, PSpinner } from "@/components/poster";
+import { ToolHeader } from "@/components/tools/ToolShell";
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
@@ -501,34 +501,12 @@ export default function GoalTrackerPage() {
       <div style={{ maxWidth: 1100, margin: "0 auto", display: "flex", flexDirection: "column", gap: 18 }}>
 
         {/* Header */}
-        <PCard rounded={14} style={{ padding: "14px 18px", background: "var(--poster-panel)" }}>
-          <Link
-            href="/tools"
-            style={{
-              display: "inline-flex",
-              alignItems: "center",
-              gap: 6,
-              fontSize: 12,
-              fontWeight: 700,
-              color: "var(--poster-ink-2)",
-              textDecoration: "none",
-              marginBottom: 6,
-            }}
-          >
-            <ArrowLeft style={{ width: 14, height: 14 }} />
-            Araçlara Dön
-          </Link>
-          <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", flexWrap: "wrap", gap: 12 }}>
-            <div>
-              <h1 style={{ fontSize: 22, fontWeight: 800, color: "var(--poster-ink)", letterSpacing: "-.02em", margin: 0 }}>
-                Hedef Takip Tablosu
-              </h1>
-              <p style={{ fontSize: 13, color: "var(--poster-ink-2)", margin: "3px 0 0" }}>
-                Öğrencilerinizin BEP hedeflerini takip edin, ilerlemeyi görselleştirin.
-              </p>
-            </div>
-            {data && (
-              <div style={{ display: "flex", gap: 8 }}>
+        <ToolHeader
+          title="Hedef Takip Tablosu"
+          description="Öğrencilerinizin BEP hedeflerini takip edin, ilerlemeyi görselleştirin."
+          actions={
+            data ? (
+              <>
                 <PBtn variant="white" onClick={() => window.print()} icon={<Printer style={{ width: 14, height: 14 }} />}>
                   Yazdır
                 </PBtn>
@@ -548,10 +526,10 @@ export default function GoalTrackerPage() {
                 >
                   PDF İndir
                 </PBtn>
-              </div>
-            )}
-          </div>
-        </PCard>
+              </>
+            ) : undefined
+          }
+        />
 
         {/* Student selector */}
         <PCard rounded={14} style={{ padding: 16, background: "var(--poster-panel)" }}>
