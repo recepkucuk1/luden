@@ -57,18 +57,18 @@ const ACTIVITY_TYPE_LABEL: Record<string, string> = {
 };
 
 const ACTIVITY_TYPE_COLOR: Record<string, string> = {
-  sound_hunt:     "bg-[#107996]/10 text-[#107996] border-[#107996]/20",
-  bingo:          "bg-[#F4AE10]/15 text-amber-800 border-[#F4AE10]/30",
-  snakes_ladders: "bg-green-50 text-green-700 border-green-200",
-  word_chain:     "bg-purple-50 text-purple-700 border-purple-200",
-  sound_maze:     "bg-[#FE703A]/10 text-[#FE703A] border-[#FE703A]/20",
+  sound_hunt:     "bg-[var(--poster-blue-soft)] text-[var(--poster-blue)] border-[var(--poster-blue)]",
+  bingo:          "bg-[var(--poster-yellow-soft)] text-[var(--poster-ink)] border-[var(--poster-yellow)]",
+  snakes_ladders: "bg-[var(--poster-green-soft)] text-[var(--poster-green)] border-[var(--poster-green)]",
+  word_chain:     "bg-[var(--poster-pink-soft)] text-[var(--poster-pink)] border-[var(--poster-pink)]",
+  sound_maze:     "bg-[var(--poster-accent-soft)] text-[var(--poster-accent)] border-[var(--poster-accent)]",
 };
 
 const DIFFICULTY_LABEL: Record<string, string> = { easy: "Kolay", medium: "Orta", hard: "Zor" };
 const DIFFICULTY_COLOR: Record<string, string> = {
-  easy:   "bg-green-50 text-green-700 border-green-200",
-  medium: "bg-amber-50 text-amber-700 border-amber-200",
-  hard:   "bg-red-50 text-red-700 border-red-200",
+  easy:   "bg-[var(--poster-green-soft)] text-[var(--poster-green)] border-[var(--poster-green)]",
+  medium: "bg-[var(--poster-yellow-soft)] text-[var(--poster-ink)] border-[var(--poster-yellow)]",
+  hard:   "bg-[var(--poster-danger-soft)] text-[var(--poster-danger)] border-[var(--poster-danger)]",
 };
 
 // ─── Sub-views ────────────────────────────────────────────────────────────────
@@ -80,21 +80,21 @@ function SoundHuntView({ activity }: { activity: PhonationActivityContent }) {
   return (
     <div className="space-y-4">
       {activity.scene && (
-        <div className="rounded-xl border border-[#107996]/20 bg-[#107996]/5 p-4">
-          <p className="text-xs font-semibold text-[#107996] mb-1">Sahne</p>
-          <p className="text-sm text-zinc-700 leading-relaxed">{activity.scene}</p>
+        <div className="rounded-xl border border-[var(--alert-info-border)] bg-[var(--alert-info-bg)] p-4">
+          <p className="text-xs font-semibold text-[var(--alert-info-text)] mb-1">Sahne</p>
+          <p className="text-sm text-[var(--alert-info-text)] leading-relaxed">{activity.scene}</p>
         </div>
       )}
 
       <div>
         <div className="flex items-center justify-between mb-2">
-          <p className="text-xs font-semibold text-zinc-500">
-            Nesneler <span className="text-zinc-400 font-normal">({objects.length} nesne)</span>
+          <p className="text-xs font-semibold text-[var(--poster-ink-3)]">
+            Nesneler <span className="text-[var(--poster-ink-3)] font-normal">({objects.length} nesne)</span>
           </p>
           <button
             type="button"
             onClick={() => setShowAnswers((v) => !v)}
-            className="flex items-center gap-1.5 text-xs text-zinc-500 hover:text-zinc-700 transition-colors"
+            className="flex items-center gap-1.5 text-xs text-[var(--poster-ink-3)] hover:text-[var(--poster-ink)] transition-colors"
           >
             {showAnswers ? <EyeOff className="h-3.5 w-3.5" /> : <Eye className="h-3.5 w-3.5" />}
             {showAnswers ? "Cevapları Gizle" : "Cevapları Göster"}
@@ -107,24 +107,24 @@ function SoundHuntView({ activity }: { activity: PhonationActivityContent }) {
               className={cn(
                 "rounded-lg border-2 p-3 text-center transition-colors",
                 showAnswers && obj.hasTargetSound
-                  ? "border-[#107996] bg-[#107996]/10"
+                  ? "border-[var(--poster-blue)] bg-[var(--poster-blue-soft)]"
                   : showAnswers && !obj.hasTargetSound
-                  ? "border-zinc-200 bg-zinc-50 opacity-50"
-                  : "border-dashed border-zinc-300 bg-white"
+                  ? "border-[var(--poster-ink-faint)] bg-[var(--poster-bg-2)] opacity-50"
+                  : "border-dashed border-[var(--poster-ink-faint)] bg-[var(--poster-panel)]"
               )}
             >
-              <p className="text-sm font-semibold text-zinc-800">{obj.name}</p>
+              <p className="text-sm font-semibold text-[var(--poster-ink)]">{obj.name}</p>
               {obj.description && (
-                <p className="text-[10px] text-zinc-400 mt-0.5 leading-snug">{obj.description}</p>
+                <p className="text-[10px] text-[var(--poster-ink-3)] mt-0.5 leading-snug">{obj.description}</p>
               )}
               {showAnswers && obj.hasTargetSound && (
-                <span className="mt-1 inline-block text-[10px] font-semibold text-[#107996]">✓ Hedef ses</span>
+                <span className="mt-1 inline-block text-[10px] font-semibold text-[var(--alert-info-text)]">✓ Hedef ses</span>
               )}
             </div>
           ))}
         </div>
         {!showAnswers && (
-          <p className="mt-2 text-[11px] text-zinc-400 text-center">
+          <p className="mt-2 text-[11px] text-[var(--poster-ink-3)] text-center">
             Hedef sesi içeren nesneleri bulun, ardından cevapları gösterin.
           </p>
         )}
@@ -135,7 +135,7 @@ function SoundHuntView({ activity }: { activity: PhonationActivityContent }) {
 
 function BingoView({ activity }: { activity: PhonationActivityContent }) {
   const grid = activity.grid;
-  if (!grid) return <p className="text-sm text-zinc-400">Tombala verisi bulunamadı.</p>;
+  if (!grid) return <p className="text-sm text-[var(--poster-ink-3)]">Tombala verisi bulunamadı.</p>;
   const cells = Array.isArray(grid.cells) ? grid.cells : [];
   const midPos = Math.ceil((grid.rows * grid.cols) / 2);
 
@@ -153,18 +153,18 @@ function BingoView({ activity }: { activity: PhonationActivityContent }) {
               className={cn(
                 "rounded-lg border-2 p-2 flex items-center justify-center text-center min-h-[60px]",
                 isMid
-                  ? "border-[#F4AE10] bg-[#F4AE10]/20 text-amber-900 font-bold"
-                  : "border-[#F4AE10]/40 bg-[#F4AE10]/5"
+                  ? "border-[var(--poster-yellow)] bg-[var(--poster-yellow-soft)] font-bold"
+                  : "border-[var(--poster-yellow)] bg-[var(--poster-yellow-soft)]"
               )}
             >
-              <span className={cn("text-xs font-semibold leading-snug", isMid ? "text-amber-800" : "text-zinc-800")}>
+              <span className="text-xs font-semibold leading-snug text-[var(--poster-ink)]">
                 {isMid ? "⭐ SES" : cell.word}
               </span>
             </div>
           );
         })}
       </div>
-      <p className="mt-3 text-[11px] text-zinc-400 text-center">
+      <p className="mt-3 text-[11px] text-[var(--poster-ink-3)] text-center">
         {grid.rows}×{grid.cols} tombala kartı · Ortadaki yıldız kare serbesttir
       </p>
     </div>
@@ -173,7 +173,7 @@ function BingoView({ activity }: { activity: PhonationActivityContent }) {
 
 function SnakesLaddersView({ activity }: { activity: PhonationActivityContent }) {
   const grid = activity.grid;
-  if (!grid) return <p className="text-sm text-zinc-400">Yılan Merdiven verisi bulunamadı.</p>;
+  if (!grid) return <p className="text-sm text-[var(--poster-ink-3)]">Yılan Merdiven verisi bulunamadı.</p>;
   const cells = Array.isArray(grid.cells) ? grid.cells : [];
   const total = grid.rows * grid.cols;
 
@@ -198,31 +198,31 @@ function SnakesLaddersView({ activity }: { activity: PhonationActivityContent })
                 className={cn(
                   "rounded-lg border p-1.5 text-center min-h-[52px] flex flex-col items-center justify-center",
                   cell.position === 1
-                    ? "border-green-400 bg-green-50"
+                    ? "border-[var(--poster-green)] bg-[var(--poster-green-soft)]"
                     : cell.position === total
-                    ? "border-[#F4AE10] bg-[#F4AE10]/20"
+                    ? "border-[var(--poster-yellow)] bg-[var(--poster-yellow-soft)]"
                     : cell.isLadder
-                    ? "border-green-300 bg-green-50"
+                    ? "border-[var(--poster-green)] bg-[var(--poster-green-soft)]"
                     : cell.isSnake
-                    ? "border-red-300 bg-red-50"
-                    : "border-zinc-200 bg-white"
+                    ? "border-[var(--poster-danger)] bg-[var(--poster-danger-soft)]"
+                    : "border-[var(--poster-ink-faint)] bg-[var(--poster-panel)]"
                 )}
                 style={grid.cols === 5 ? {} : { gridColumn: "span 1" }}
               >
-                <span className="text-[9px] text-zinc-400 leading-none mb-0.5">{cell.position}</span>
+                <span className="text-[9px] text-[var(--poster-ink-3)] leading-none mb-0.5">{cell.position}</span>
                 {cell.position === 1 && <span className="text-[10px]">🏁</span>}
                 {cell.position === total && <span className="text-[10px]">🏆</span>}
-                <span className="text-[10px] font-semibold text-zinc-800 leading-snug">{cell.word}</span>
-                {cell.isLadder && <span className="text-[9px] text-green-600">↑ Merdiven</span>}
-                {cell.isSnake && <span className="text-[9px] text-red-500">↓ Yılan</span>}
+                <span className="text-[10px] font-semibold text-[var(--poster-ink)] leading-snug">{cell.word}</span>
+                {cell.isLadder && <span className="text-[9px] text-[var(--alert-success-text)]">↑ Merdiven</span>}
+                {cell.isSnake && <span className="text-[9px] text-[var(--alert-error-text)]">↓ Yılan</span>}
               </div>
             ))}
           </div>
         ))}
       </div>
-      <div className="mt-3 flex items-center gap-4 text-[11px] text-zinc-500 justify-center flex-wrap">
-        <span className="flex items-center gap-1"><span className="h-3 w-3 rounded bg-green-100 border border-green-300 inline-block" /> Merdiven — doğru söylersen ilerle</span>
-        <span className="flex items-center gap-1"><span className="h-3 w-3 rounded bg-red-100 border border-red-300 inline-block" /> Yılan — tekrar dene</span>
+      <div className="mt-3 flex items-center gap-4 text-[11px] text-[var(--poster-ink-2)] justify-center flex-wrap">
+        <span className="flex items-center gap-1"><span className="h-3 w-3 rounded bg-[var(--poster-green-soft)] border border-[var(--poster-green)] inline-block" /> Merdiven — doğru söylersen ilerle</span>
+        <span className="flex items-center gap-1"><span className="h-3 w-3 rounded bg-[var(--poster-danger-soft)] border border-[var(--poster-danger)] inline-block" /> Yılan — tekrar dene</span>
       </div>
     </div>
   );
@@ -236,15 +236,15 @@ function WordChainView({ activity }: { activity: PhonationActivityContent }) {
       <div className="flex items-center gap-1 min-w-max">
         {chain.map((item, i) => (
           <div key={i} className="flex items-center gap-1">
-            <div className="rounded-lg border-2 border-purple-300 bg-purple-50 px-3 py-2.5 text-center min-w-[72px]">
-              <span className="block text-[10px] font-semibold text-purple-400 mb-0.5">{item.order}</span>
-              <span className="block text-sm font-bold text-purple-800">{item.word}</span>
+            <div className="rounded-lg border-2 border-[var(--poster-pink)] bg-[var(--poster-pink-soft)] px-3 py-2.5 text-center min-w-[72px]">
+              <span className="block text-[10px] font-semibold text-[var(--poster-pink)] mb-0.5">{item.order}</span>
+              <span className="block text-sm font-bold text-[var(--poster-ink)]">{item.word}</span>
               {item.connection && (
-                <span className="block text-[9px] text-purple-500 leading-snug mt-0.5">{item.connection}</span>
+                <span className="block text-[9px] text-[var(--poster-ink-3)] leading-snug mt-0.5">{item.connection}</span>
               )}
             </div>
             {i < chain.length - 1 && (
-              <span className="text-purple-300 text-lg font-light">→</span>
+              <span className="text-[var(--poster-pink)] text-lg font-light">→</span>
             )}
           </div>
         ))}
@@ -256,17 +256,17 @@ function WordChainView({ activity }: { activity: PhonationActivityContent }) {
 function SoundMazeView({ activity }: { activity: PhonationActivityContent }) {
   const [showAnswers, setShowAnswers] = useState(false);
   const grid = activity.grid;
-  if (!grid) return <p className="text-sm text-zinc-400">Labirent verisi bulunamadı.</p>;
+  if (!grid) return <p className="text-sm text-[var(--poster-ink-3)]">Labirent verisi bulunamadı.</p>;
   const cells = Array.isArray(grid.cells) ? grid.cells : [];
 
   return (
     <div>
       <div className="flex items-center justify-between mb-2">
-        <p className="text-xs font-semibold text-zinc-500">Labirent</p>
+        <p className="text-xs font-semibold text-[var(--poster-ink-3)]">Labirent</p>
         <button
           type="button"
           onClick={() => setShowAnswers((v) => !v)}
-          className="flex items-center gap-1.5 text-xs text-zinc-500 hover:text-zinc-700 transition-colors"
+          className="flex items-center gap-1.5 text-xs text-[var(--poster-ink-3)] hover:text-[var(--poster-ink)] transition-colors"
         >
           {showAnswers ? <EyeOff className="h-3.5 w-3.5" /> : <Eye className="h-3.5 w-3.5" />}
           {showAnswers ? "Yolu Gizle" : "Doğru Yolu Göster"}
@@ -282,26 +282,26 @@ function SoundMazeView({ activity }: { activity: PhonationActivityContent }) {
             className={cn(
               "rounded-lg border-2 p-2 flex items-center justify-center text-center min-h-[56px] transition-colors",
               cell.position === 1
-                ? "border-green-400 bg-green-50"
+                ? "border-[var(--poster-green)] bg-[var(--poster-green-soft)]"
                 : cell.position === cells.length
-                ? "border-[#F4AE10] bg-[#F4AE10]/20"
+                ? "border-[var(--poster-yellow)] bg-[var(--poster-yellow-soft)]"
                 : showAnswers && cell.hasTargetSound
-                ? "border-green-400 bg-green-50"
+                ? "border-[var(--poster-green)] bg-[var(--poster-green-soft)]"
                 : showAnswers && !cell.hasTargetSound
-                ? "border-red-200 bg-red-50 opacity-60"
-                : "border-dashed border-zinc-300 bg-white"
+                ? "border-[var(--poster-danger)] bg-[var(--poster-danger-soft)] opacity-60"
+                : "border-dashed border-[var(--poster-ink-faint)] bg-[var(--poster-panel)]"
             )}
           >
             <div>
-              {cell.position === 1 && <p className="text-[10px] text-green-600 mb-0.5">GİRİŞ</p>}
-              {cell.position === cells.length && <p className="text-[10px] text-amber-600 mb-0.5">ÇIKIŞ</p>}
-              <span className="text-xs font-semibold text-zinc-800">{cell.word}</span>
+              {cell.position === 1 && <p className="text-[10px] text-[var(--alert-success-text)] mb-0.5">GİRİŞ</p>}
+              {cell.position === cells.length && <p className="text-[10px] text-[var(--alert-warning-text)] mb-0.5">ÇIKIŞ</p>}
+              <span className="text-xs font-semibold text-[var(--poster-ink)]">{cell.word}</span>
             </div>
           </div>
         ))}
       </div>
       {!showAnswers && (
-        <p className="mt-2 text-[11px] text-zinc-400 text-center">
+        <p className="mt-2 text-[11px] text-[var(--poster-ink-3)] text-center">
           Hedef sesi içeren kelimeleri takip ederek çıkışa ulaşın.
         </p>
       )}
@@ -320,21 +320,21 @@ export function PhonationView({ activity }: { activity: PhonationActivityContent
     <div className="space-y-5">
       {/* Başlık + badge'ler */}
       <div>
-        <h2 className="text-lg font-bold text-[#023435] dark:text-foreground mb-3 leading-snug">{activity.title}</h2>
+        <h2 className="text-lg font-bold text-[var(--poster-ink)] mb-3 leading-snug">{activity.title}</h2>
         <div className="flex flex-wrap gap-1.5">
-          <span className={cn("rounded-full border px-2.5 py-0.5 text-xs font-semibold", ACTIVITY_TYPE_COLOR[activity.activityType] ?? "bg-zinc-100 text-zinc-600 border-zinc-200")}>
+          <span className={cn("rounded-full border px-2.5 py-0.5 text-xs font-semibold", ACTIVITY_TYPE_COLOR[activity.activityType] ?? "bg-[var(--poster-ink-faint)] text-[var(--poster-ink-2)] border-[var(--poster-ink-faint)]")}>
             {ACTIVITY_TYPE_LABEL[activity.activityType] ?? activity.activityType}
           </span>
-          <span className={cn("rounded-full border px-2.5 py-0.5 text-xs font-semibold", DIFFICULTY_COLOR[activity.difficulty] ?? "bg-zinc-100 text-zinc-600 border-zinc-200")}>
+          <span className={cn("rounded-full border px-2.5 py-0.5 text-xs font-semibold", DIFFICULTY_COLOR[activity.difficulty] ?? "bg-[var(--poster-ink-faint)] text-[var(--poster-ink-2)] border-[var(--poster-ink-faint)]")}>
             {DIFFICULTY_LABEL[activity.difficulty] ?? activity.difficulty}
           </span>
           {sounds.map((s) => (
-            <span key={s} className="rounded-full border border-zinc-200 bg-zinc-50 px-2.5 py-0.5 text-xs font-semibold text-zinc-600">
+            <span key={s} className="rounded-full border border-[var(--poster-ink-faint)] bg-[var(--poster-bg-2)] px-2.5 py-0.5 text-xs font-semibold text-[var(--poster-ink-2)]">
               {s}
             </span>
           ))}
           {activity.theme && (
-            <span className="rounded-full border border-zinc-200 bg-zinc-50 px-2.5 py-0.5 text-xs text-zinc-500">
+            <span className="rounded-full border border-[var(--poster-ink-faint)] bg-[var(--poster-bg-2)] px-2.5 py-0.5 text-xs text-[var(--poster-ink-3)]">
               {activity.theme}
             </span>
           )}
@@ -342,7 +342,7 @@ export function PhonationView({ activity }: { activity: PhonationActivityContent
       </div>
 
       {/* Aktivite türüne göre render */}
-      <div className="rounded-xl border border-zinc-200 bg-white p-4">
+      <div className="rounded-xl border border-[var(--poster-ink-faint)] bg-[var(--poster-panel)] p-4">
         {activity.activityType === "sound_hunt" && (
           <SoundHuntView activity={activity} />
         )}
@@ -362,30 +362,30 @@ export function PhonationView({ activity }: { activity: PhonationActivityContent
 
       {/* Talimatlar */}
       {activity.instructions && (
-        <div className="rounded-xl border border-zinc-200 bg-zinc-50 p-4 flex gap-3">
-          <Info className="h-4 w-4 text-zinc-400 shrink-0 mt-0.5" />
+        <div className="rounded-xl border border-[var(--poster-ink-faint)] bg-[var(--poster-bg-2)] p-4 flex gap-3">
+          <Info className="h-4 w-4 text-[var(--poster-ink-3)] shrink-0 mt-0.5" />
           <div>
-            <p className="text-xs font-semibold text-zinc-500 mb-1">Nasıl Oynanır</p>
-            <p className="text-sm text-zinc-700 leading-relaxed">{activity.instructions}</p>
+            <p className="text-xs font-semibold text-[var(--poster-ink-3)] mb-1">Nasıl Oynanır</p>
+            <p className="text-sm text-[var(--poster-ink-2)] leading-relaxed">{activity.instructions}</p>
           </div>
         </div>
       )}
 
       {/* Uyarlama */}
       {activity.adaptations && (
-        <div className="rounded-xl border border-zinc-200 bg-white p-4">
-          <p className="text-xs font-semibold text-zinc-500 mb-1.5">Uyarlama Önerileri</p>
-          <p className="text-sm text-zinc-600 leading-relaxed">{activity.adaptations}</p>
+        <div className="rounded-xl border border-[var(--poster-ink-faint)] bg-[var(--poster-panel)] p-4">
+          <p className="text-xs font-semibold text-[var(--poster-ink-3)] mb-1.5">Uyarlama Önerileri</p>
+          <p className="text-sm text-[var(--poster-ink-2)] leading-relaxed">{activity.adaptations}</p>
         </div>
       )}
 
       {/* Uzman Notları */}
       {activity.expertNotes && (
-        <div className="rounded-xl border border-amber-200 bg-amber-50 p-4 flex gap-3">
-          <Lightbulb className="h-4 w-4 text-amber-600 shrink-0 mt-0.5" />
+        <div className="rounded-xl border border-[var(--alert-warning-border)] bg-[var(--alert-warning-bg)] p-4 flex gap-3">
+          <Lightbulb className="h-4 w-4 text-[var(--alert-warning-text)] shrink-0 mt-0.5" />
           <div>
-            <p className="text-xs font-semibold text-amber-800 mb-1">Uzman Notları</p>
-            <p className="text-xs text-amber-700 leading-relaxed">{activity.expertNotes}</p>
+            <p className="text-xs font-semibold text-[var(--alert-warning-text)] mb-1">Uzman Notları</p>
+            <p className="text-xs text-[var(--alert-warning-text)] leading-relaxed">{activity.expertNotes}</p>
           </div>
         </div>
       )}

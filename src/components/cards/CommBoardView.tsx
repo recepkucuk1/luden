@@ -29,7 +29,10 @@ export interface CommBoardContent {
   adaptations?: string;
 }
 
-// Fitzgerald Key Color System
+// Fitzgerald Key Color System — clinical AAC standard where hue encodes part of speech
+// (yellow=noun, green=verb, blue=adjective, pink=social, orange=question). These cells stay
+// intentionally light in both light/dark mode (like physical board symbols); do NOT remap to
+// poster tokens or the color coding loses its clinical meaning.
 const FITZGERALD_BG: Record<string, string> = {
   yellow: "bg-[#FEF3C7] border-[#F59E0B]",
   green:  "bg-[#D1FAE5] border-[#10B981]",
@@ -84,9 +87,9 @@ function BoardCell({ cell, colorCoding }: { cell: CommBoardCell; colorCoding: bo
         {cell.word}
       </p>
 
-      {/* Visual placeholder */}
-      <div className="flex-1 flex items-center justify-center rounded-lg bg-white/60 dark:bg-card/60 border border-dashed border-zinc-300 px-2 py-1.5 my-1 min-h-[48px]">
-        <p className="text-[10px] text-zinc-400 italic text-center leading-snug">
+      {/* Visual placeholder — stays light to match the always-light Fitzgerald cell */}
+      <div className="flex-1 flex items-center justify-center rounded-lg bg-white/60 border border-dashed border-zinc-300 px-2 py-1.5 my-1 min-h-[48px]">
+        <p className="text-[10px] text-zinc-500 italic text-center leading-snug">
           {cell.visualDescription}
         </p>
       </div>
@@ -125,22 +128,22 @@ export function CommBoardView({ board }: { board: CommBoardContent }) {
       {/* Badges */}
       <div className="flex flex-wrap gap-1.5">
         {board.boardType && (
-          <span className="rounded-full bg-[#023435]/10 border border-[#023435]/20 px-2.5 py-0.5 text-xs font-medium text-[#023435] dark:text-foreground">
+          <span className="rounded-full bg-[var(--poster-accent-soft)] border border-[var(--poster-accent)] px-2.5 py-0.5 text-xs font-medium text-[var(--poster-accent)]">
             {BOARD_TYPE_LABEL[board.boardType] ?? board.boardType}
           </span>
         )}
         {board.symbolCount && (
-          <span className="rounded-full bg-zinc-100 border border-zinc-200 px-2.5 py-0.5 text-xs font-medium text-zinc-600">
+          <span className="rounded-full bg-[var(--poster-ink-faint)] border border-[var(--poster-ink-faint)] px-2.5 py-0.5 text-xs font-medium text-[var(--poster-ink-2)]">
             {board.symbolCount} sembol
           </span>
         )}
         {board.layout && (
-          <span className="rounded-full bg-zinc-100 border border-zinc-200 px-2.5 py-0.5 text-xs font-medium text-zinc-600">
+          <span className="rounded-full bg-[var(--poster-ink-faint)] border border-[var(--poster-ink-faint)] px-2.5 py-0.5 text-xs font-medium text-[var(--poster-ink-2)]">
             {board.layout === "grid" ? "Grid" : "Satır"}
           </span>
         )}
         {colorCoding && (
-          <span className="rounded-full bg-amber-50 border border-amber-200 px-2.5 py-0.5 text-xs font-medium text-amber-700">
+          <span className="rounded-full bg-[var(--poster-yellow-soft)] border border-[var(--poster-yellow)] px-2.5 py-0.5 text-xs font-medium text-[var(--poster-ink)]">
             Fitzgerald renk kodu
           </span>
         )}
@@ -148,8 +151,8 @@ export function CommBoardView({ board }: { board: CommBoardContent }) {
 
       {/* Fitzgerald legend */}
       {colorCoding && (
-        <div className="rounded-xl border border-zinc-100 bg-zinc-50 px-4 py-3">
-          <p className="text-[10px] font-semibold text-zinc-400 uppercase tracking-wide mb-2">Fitzgerald Renk Anahtarı</p>
+        <div className="rounded-xl border border-[var(--poster-ink-faint)] bg-[var(--poster-bg-2)] px-4 py-3">
+          <p className="text-[10px] font-semibold text-[var(--poster-ink-3)] uppercase tracking-wide mb-2">Fitzgerald Renk Anahtarı</p>
           <div className="flex flex-wrap gap-1.5">
             {(["yellow","green","blue","pink","orange","white"] as const).map((c) => (
               <span key={c} className={cn("rounded-full border px-2 py-0.5 text-[10px] font-medium", FITZGERALD_BG[c], FITZGERALD_TEXT[c])}>
@@ -161,8 +164,8 @@ export function CommBoardView({ board }: { board: CommBoardContent }) {
       )}
 
       {/* Board grid */}
-      <div className="rounded-2xl border-2 border-dashed border-zinc-300 p-4 bg-white">
-        <p className="text-[10px] font-semibold text-zinc-400 uppercase tracking-wide mb-3 text-center">
+      <div className="rounded-2xl border-2 border-dashed border-[var(--poster-ink-faint)] p-4 bg-[var(--poster-panel)]">
+        <p className="text-[10px] font-semibold text-[var(--poster-ink-3)] uppercase tracking-wide mb-3 text-center">
           İLETİŞİM PANOSU — {rows}×{cols}
         </p>
         {board.layout === "strip" ? (
@@ -188,45 +191,45 @@ export function CommBoardView({ board }: { board: CommBoardContent }) {
 
       {/* Instructions */}
       {board.instructions && (
-        <div className="rounded-xl border border-zinc-200 bg-zinc-50 p-4">
+        <div className="rounded-xl border border-[var(--poster-ink-faint)] bg-[var(--poster-bg-2)] p-4">
           <div className="flex items-center gap-1.5 mb-2">
-            <Info className="h-4 w-4 text-zinc-500" />
-            <p className="text-xs font-semibold text-zinc-700">Kullanım Talimatları</p>
+            <Info className="h-4 w-4 text-[var(--poster-ink-3)]" />
+            <p className="text-xs font-semibold text-[var(--poster-ink-2)]">Kullanım Talimatları</p>
           </div>
-          <p className="text-sm text-zinc-600 leading-relaxed">{board.instructions}</p>
+          <p className="text-sm text-[var(--poster-ink-2)] leading-relaxed">{board.instructions}</p>
         </div>
       )}
 
       {/* Expert notes */}
       {board.expertNotes && (
-        <div className="rounded-xl border border-amber-200 bg-amber-50 p-4">
+        <div className="rounded-xl border border-[var(--alert-warning-border)] bg-[var(--alert-warning-bg)] p-4">
           <div className="flex items-center gap-1.5 mb-2">
-            <Lightbulb className="h-4 w-4 text-amber-600" />
-            <p className="text-xs font-semibold text-amber-800">Uzman Notları</p>
+            <Lightbulb className="h-4 w-4 text-[var(--alert-warning-text)]" />
+            <p className="text-xs font-semibold text-[var(--alert-warning-text)]">Uzman Notları</p>
           </div>
-          <p className="text-sm text-amber-900 leading-relaxed">{board.expertNotes}</p>
+          <p className="text-sm text-[var(--alert-warning-text)] leading-relaxed">{board.expertNotes}</p>
         </div>
       )}
 
       {/* Home guidance */}
       {board.homeGuidance && (
-        <div className="rounded-xl border border-blue-200 bg-blue-50 p-4">
+        <div className="rounded-xl border border-[var(--alert-info-border)] bg-[var(--alert-info-bg)] p-4">
           <div className="flex items-center gap-1.5 mb-2">
-            <Home className="h-4 w-4 text-blue-600" />
-            <p className="text-xs font-semibold text-blue-800">Veli Rehberi</p>
+            <Home className="h-4 w-4 text-[var(--alert-info-text)]" />
+            <p className="text-xs font-semibold text-[var(--alert-info-text)]">Veli Rehberi</p>
           </div>
-          <p className="text-sm text-blue-900 leading-relaxed">{board.homeGuidance}</p>
+          <p className="text-sm text-[var(--alert-info-text)] leading-relaxed">{board.homeGuidance}</p>
         </div>
       )}
 
       {/* Adaptations */}
       {board.adaptations && (
-        <div className="rounded-xl border border-zinc-200 bg-zinc-50 p-4">
+        <div className="rounded-xl border border-[var(--poster-ink-faint)] bg-[var(--poster-bg-2)] p-4">
           <div className="flex items-center gap-1.5 mb-2">
-            <BookOpen className="h-4 w-4 text-zinc-500" />
-            <p className="text-xs font-semibold text-zinc-700">Uyarlama Önerileri</p>
+            <BookOpen className="h-4 w-4 text-[var(--poster-ink-3)]" />
+            <p className="text-xs font-semibold text-[var(--poster-ink-2)]">Uyarlama Önerileri</p>
           </div>
-          <p className="text-sm text-zinc-600 leading-relaxed">{board.adaptations}</p>
+          <p className="text-sm text-[var(--poster-ink-2)] leading-relaxed">{board.adaptations}</p>
         </div>
       )}
     </div>

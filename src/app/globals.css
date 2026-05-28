@@ -134,6 +134,8 @@ input, select, textarea {
   --poster-blue-soft: color-mix(in srgb, var(--poster-blue) 10%, transparent);
   --poster-yellow-soft: color-mix(in srgb, var(--poster-yellow) 18%, transparent);
   --poster-green-soft: color-mix(in srgb, var(--poster-green) 12%, transparent);
+  --poster-pink-soft: color-mix(in srgb, var(--poster-pink) 12%, transparent);
+  --poster-danger-soft: color-mix(in srgb, var(--poster-danger) 12%, transparent);
 
   /* Alert / Section tone palette — used by PAlert + CardPreview Section */
   --alert-error-bg: #ffe9e9;
