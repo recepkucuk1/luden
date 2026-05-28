@@ -3,6 +3,7 @@ import { Plus_Jakarta_Sans, Space_Grotesk, Instrument_Serif } from "next/font/go
 import { PToaster } from "@/components/poster";
 import { AuthSessionProvider } from "@/components/AuthSessionProvider";
 import { CookieBanner } from "@/components/cookie-banner";
+import { SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 const jakarta = Plus_Jakarta_Sans({ variable: "--font-jakarta", subsets: ["latin"] });
@@ -28,9 +29,52 @@ export const viewport: Viewport = {
   ],
 };
 
+const TITLE = "LudenLab — AI Destekli Öğrenme Kartı Üreticisi";
+const DESCRIPTION =
+  "Dil, konuşma ve işitme uzmanları için AI destekli öğrenme kartı üreticisi.";
+
 export const metadata: Metadata = {
-  title: "LudenLab — AI Destekli Öğrenme Kartı Üreticisi",
-  description: "Dil, konuşma ve işitme uzmanları için AI destekli öğrenme kartı üreticisi.",
+  metadataBase: new URL(SITE_URL),
+  title: TITLE,
+  description: DESCRIPTION,
+  applicationName: "LudenLab",
+  keywords: [
+    "dil ve konuşma terapisi",
+    "özel eğitim materyali",
+    "öğrenme kartı",
+    "AI kart üreticisi",
+    "artikülasyon",
+    "afazi",
+    "BEP",
+    "konuşma terapisti",
+    "işitme engelli eğitimi",
+  ],
+  authors: [{ name: "LudenLab" }],
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    locale: "tr_TR",
+    siteName: "LudenLab",
+    url: "/",
+    title: TITLE,
+    description: DESCRIPTION,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: TITLE,
+    description: DESCRIPTION,
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
   icons: {
     icon: "/favicon.ico",
     apple: "/apple-touch-icon.png",
