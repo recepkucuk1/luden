@@ -17,6 +17,24 @@ function seeOther(path: string, req: NextRequest) {
   return NextResponse.redirect(new URL(path, base), { status: 303 });
 }
 
+type StudioSubStatus = "PENDING" | "ACTIVE" | "CANCELLED" | "EXPIRED";
+
+/** iyzico abonelik durumu → studio enum. */
+function mapSubStatus(s: string | undefined): StudioSubStatus {
+  switch (s) {
+    case "ACTIVE":
+    case "UPGRADED":
+      return "ACTIVE";
+    case "CANCELED":
+    case "CANCELLED":
+      return "CANCELLED";
+    case "EXPIRED":
+      return "EXPIRED";
+    default:
+      return "PENDING"; // PENDING, UNPAID, …
+  }
+}
+
 export async function POST(req: NextRequest) {
   try {
     const formData = await req.formData();
@@ -26,10 +44,10 @@ export async function POST(req: NextRequest) {
       return seeOther("/subscription/error?reason=missing_token", req);
     }
 
-    // 1. Retrieve the outcome from iyzico
+    // 1. Retrieve the outcome from iyzico. Alanlar KÖKTE gelir (data altında değil).
     const result = await retrieveCheckoutForm(token);
 
-    if (result.status !== "success" || !result.data) {
+    if (result.status !== "success" || !result.referenceCode) {
       console.error("[iyzico callback error]", result);
       return seeOther(
         `/subscription/error?reason=${encodeURIComponent(result.errorMessage || "payment_failed")}`,
@@ -39,36 +57,37 @@ export async function POST(req: NextRequest) {
 
     const {
       referenceCode, // subscriptionReferenceCode
-      customerEmail,
       subscriptionStatus,
       pricingPlanReferenceCode,
       customerReferenceCode,
-    } = result.data;
+    } = result;
 
-    console.log("[iyzico callback] data:", JSON.stringify(result.data, null, 2));
+    console.log("[iyzico callback] data:", JSON.stringify(result, null, 2));
 
-    // 2. Identify the user — prefer session, fallback to customerEmail
+    // 2. Identify the user — prefer session, fallback to iyzico customer ref.
     const session = await auth();
     let therapist = null;
 
     if (session?.user?.id) {
-      therapist = await prisma.therapist.findUnique({
-        where: { id: session.user.id },
-      });
+      therapist = await prisma.therapist.findUnique({ where: { id: session.user.id } });
     }
 
-    if (!therapist && customerEmail) {
-      therapist = await prisma.therapist.findFirst({
-        where: { email: customerEmail.toLowerCase().trim() },
+    if (!therapist && customerReferenceCode) {
+      const existing = await prisma.subscription.findFirst({
+        where: { iyzicoCustomerRef: customerReferenceCode },
+        select: { therapistId: true },
       });
+      if (existing) {
+        therapist = await prisma.therapist.findUnique({ where: { id: existing.therapistId } });
+      }
     }
 
     if (!therapist) {
       console.error(
         "[iyzico callback] Therapist not found. session:",
         session?.user?.id,
-        "email:",
-        customerEmail,
+        "customerRef:",
+        customerReferenceCode,
       );
       return seeOther("/subscription/error?reason=user_not_found", req);
     }
@@ -95,6 +114,7 @@ export async function POST(req: NextRequest) {
 
     const billingCycle =
       plan.iyzicoYearlyPlanRef === pricingPlanReferenceCode ? "YEARLY" : "MONTHLY";
+    const localStatus = mapSubStatus(subscriptionStatus);
 
     // 4. Persist the subscription and grant initial credits.
     //    iyzico sandbox does not fire subscription.order.success for the initial
@@ -104,7 +124,7 @@ export async function POST(req: NextRequest) {
       await tx.subscription.upsert({
         where: { iyzicoSubscriptionRef: referenceCode },
         update: {
-          status: subscriptionStatus as any,
+          status: localStatus,
           billingCycle,
           iyzicoCustomerRef: customerReferenceCode,
           iyzicoPricingPlanRef: pricingPlanReferenceCode,
@@ -117,7 +137,7 @@ export async function POST(req: NextRequest) {
         create: {
           therapistId: therapist.id,
           planId: plan.id,
-          status: subscriptionStatus as any,
+          status: localStatus,
           billingCycle,
           currentPeriodEnd: new Date(
             Date.now() + (billingCycle === "YEARLY" ? 365 : 30) * 24 * 60 * 60 * 1000,
