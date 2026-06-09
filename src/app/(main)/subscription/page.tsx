@@ -7,6 +7,11 @@ import { CheckCircle2, AlertCircle } from "lucide-react";
 import { PBtn, PCard, PModal, PSpinner } from "@/components/poster";
 import { SubscriptionCheckoutModal } from "@/components/subscription/CheckoutModal";
 
+// Merkezi (apex) billing flag: AÇIK → plan seçimi apex /odeme'ye gider (P6); KAPALI → Studio'nun kendi modalı.
+// Varsayılan KAPALI → canlı Studio davranışı değişmez; cutover'da açılır.
+const CENTRAL_BILLING = process.env.NEXT_PUBLIC_CENTRAL_BILLING === "true";
+const APEX_BASE = (process.env.NEXT_PUBLIC_APEX_URL || "https://ludenlab.com").replace(/\/$/, "");
+
 type SubscriptionInfo = {
   id: string;
   status: "ACTIVE" | "CANCELLED" | "PENDING" | "EXPIRED";
@@ -50,6 +55,13 @@ export default function SubscriptionPage() {
   }, []);
 
   const handleSelectPlan = (planType: string) => (cycle: "monthly" | "yearly") => {
+    // P6: merkezi billing açıkken apex checkout'a yönlen (Studio'da iyzico yüzeyi kalmaz).
+    if (CENTRAL_BILLING) {
+      const interval = cycle === "yearly" ? "YEARLY" : "MONTHLY";
+      const q = new URLSearchParams({ module: "STUDIO", code: planType, interval });
+      window.location.href = `${APEX_BASE}/odeme?${q.toString()}`;
+      return;
+    }
     setCheckoutPlan(planType);
     setCheckoutCycle(cycle);
   };
