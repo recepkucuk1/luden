@@ -102,7 +102,7 @@ export default function DeliveryReturnPage() {
 
           <SubSection title="2.2. Teslimat Süresi">
             <P>
-              Ödeme işlemi iyzico tarafından onaylandıktan sonra abonelik ve kredi aktivasyonu anlık olarak gerçekleşir.
+              Ödeme işlemi X tarafından onaylandıktan sonra abonelik ve kredi aktivasyonu anlık olarak gerçekleşir.
               Teknik bir aksaklık durumunda en geç 24 saat içinde aktivasyon sağlanır. Gecikme yaşanması halinde{" "}
               <a href="mailto:info@ludenlab.com" className="text-[#FE703A] hover:underline">info@ludenlab.com</a>{" "}
               adresinden destek alınabilir.
@@ -176,7 +176,7 @@ export default function DeliveryReturnPage() {
               "info@ludenlab.com adresine iade talebinizi e-posta ile iletiniz",
               "Talebiniz en geç 3 iş günü içinde değerlendirilir",
               "Onaylanan iadeler, ödeme yönteminize bağlı olarak 5-10 iş günü içinde hesabınıza yansır",
-              "İade işlemi iyzico ödeme altyapısı üzerinden gerçekleştirilir",
+              "İade işlemi X ödeme altyapısı üzerinden gerçekleştirilir",
             ]} />
           </SubSection>
 

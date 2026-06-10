@@ -151,28 +151,6 @@ export function PosterFooter() {
           </div>
         </div>
 
-        {/* Payment band */}
-        <div
-          style={{
-            display: "flex",
-            flexDirection: "column",
-            alignItems: "center",
-            gap: 8,
-            padding: "20px 0 16px",
-            borderTop: "1px solid rgba(14,30,38,.15)",
-            marginTop: 40,
-          }}
-        >
-          <span style={{ fontSize: 11, color: "var(--poster-ink-3)" }}>Güvenli Ödeme</span>
-          <Image
-            src="/images/payment/logo_band_white.svg"
-            alt="iyzico ile Öde - Visa, Mastercard, Troy"
-            width={280}
-            height={24}
-            style={{ opacity: 0.7, filter: "invert(1)" }}
-          />
-        </div>
-
         <div
           style={{
             textAlign: "center",

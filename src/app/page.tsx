@@ -3,7 +3,6 @@
 import React, { useEffect, useState, useRef } from "react";
 import { useSession } from "next-auth/react";
 import { useRouter } from "next/navigation";
-import Image from "next/image";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
 import { PosterHero } from "@/components/landing/poster-hero";
@@ -1676,18 +1675,6 @@ export default function LandingPage() {
       {/* ── Pricing ── */}
       <section id="pricing" style={{ background: "var(--poster-bg-2)", borderTop: "2px solid var(--poster-ink)", borderBottom: "2px solid var(--poster-ink)" }}>
         <Pricing plans={PLANS} creditNote={CREDIT_NOTE} />
-        <div className="flex flex-col items-center gap-2 mt-8 pb-10">
-          <p className="text-sm text-[#023435]/50 dark:text-muted-foreground">
-            Tüm ödemeler iyzico güvencesiyle gerçekleştirilir.
-          </p>
-          <Image
-            src="/images/payment/logo_band_white.svg"
-            alt="iyzico ile Öde - Visa, Mastercard, Troy"
-            width={240}
-            height={20}
-            className="opacity-40 invert"
-          />
-        </div>
       </section>
 
       {/* ── FAQ ── */}

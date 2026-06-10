@@ -114,7 +114,7 @@ export default function PrivacyPage() {
 
           <SubSection title="2.4. Ödeme Bilgileri">
             <P>
-              Ödeme işlemleri iyzico altyapısı üzerinden gerçekleştirilmektedir. Kredi kartı bilgileri doğrudan iyzico
+              Ödeme işlemleri X altyapısı üzerinden gerçekleştirilmektedir. Kredi kartı bilgileri doğrudan X
               tarafından işlenmekte olup Platform tarafından saklanmamaktadır. Platform yalnızca işlem referans numarası,
               ödeme tutarı ve işlem durumu bilgilerini kaydetmektedir.
             </P>
@@ -158,7 +158,7 @@ export default function PrivacyPage() {
         <Section title="5. Verilerin Paylaşılması">
           <P>Kişisel verileriniz, aşağıdaki durumlar dışında üçüncü kişilerle paylaşılmamaktadır:</P>
           <BulletList items={[
-            "Ödeme işlemleri kapsamında iyzico ile (yalnızca ödeme işlemi için gerekli bilgiler)",
+            "Ödeme işlemleri kapsamında X ile (yalnızca ödeme işlemi için gerekli bilgiler)",
             "E-posta doğrulama ve bildirim hizmetleri kapsamında Resend ile",
             "Yapay zeka destekli içerik üretimi kapsamında Anthropic (Claude API) ile (yalnızca anonim eğitim parametreleri)",
             "Yasal zorunluluk halinde yetkili kamu kurum ve kuruluşları ile",

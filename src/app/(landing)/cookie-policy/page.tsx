@@ -126,8 +126,8 @@ export default function CookiePolicyPage() {
         {/* 5. Üçüncü Taraf Hizmetleri */}
         <Section title="5. Üçüncü Taraf Hizmetleri">
           <P>
-            Ödeme işlemleri sırasında iyzico ödeme altyapısı kendi çerezlerini kullanabilir. Bu çerezler
-            iyzico&apos;nun gizlilik politikası kapsamında yönetilmektedir ve LudenLab&apos;ın kontrolü dışındadır.
+            Ödeme işlemleri sırasında X ödeme altyapısı kendi çerezlerini kullanabilir. Bu çerezler
+            X&apos;in gizlilik politikası kapsamında yönetilmektedir ve LudenLab&apos;ın kontrolü dışındadır.
           </P>
         </Section>
 
